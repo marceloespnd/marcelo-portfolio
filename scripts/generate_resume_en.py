@@ -108,30 +108,39 @@ styles.add(ParagraphStyle(
 
 
 EXPERIENCE = [
+    ("Novigi Solution - Quality Engineer Specialist", "Jun 2026 - Present | Barueri, Brazil | Remote", [
+        "Develop tools with an AI-first approach to reduce testing and acceptance time.",
+        "Create AI agents to optimize the workflow.",
+        "Automate API tests with RestAssured and the validation of messaging scripts with simISO and Setis.",
+        "Create and configure stubs that simulate transaction responses during testing.",
+        "Support the product team in end-user testing and communicate project status through management reports.",
+    ]),
     ("VTAL - Quality Engineer", "Aug 2025 - May 2026 | Sao Paulo, Brazil", [
         "Expanded quality coverage across Salesforce FSL and Oracle OSM/SOM integrations, from functional validation to service contracts.",
         "Embedded backend automation into the delivery flow to accelerate regression feedback.",
-        "Anticipated integration risks through exploratory and API testing in continuous collaboration with engineering and product.",
+        "Anticipated integration risks through exploratory and API testing, in continuous collaboration with engineering and product.",
     ]),
-    ("Sinqia - Software Development Engineer in Test (SDET)", "Nov 2023 - May 2025 | Sao Paulo, Brazil", [
-        "Strengthened the backend testing strategy across functional and non-functional requirements.",
-        "Integrated automated execution into Azure Pipelines, with quality monitored through SonarQube.",
-        "Improved predictability across distributed services with REST APIs, Spring Boot, and contract testing.",
+    ("Evertec - Software Development Engineer in Test (SDET)", "Nov 2023 - May 2025 | Sao Paulo, Brazil", [
+        "Developed backend test automation covering functional and non-functional requirements, with execution integrated into Azure Pipelines.",
+        "Created solutions to streamline acceptance testing and the generation and validation of test data.",
+        "Developed APIs with Spring Boot and used contract testing to make service integrations more predictable.",
+        "Monitored code quality with SonarQube, identified gaps, and implemented improvements to processes, techniques, and tools.",
     ]),
     ("Banco PAN - Quality Engineer / QA Chapter Lead", "Oct 2019 - Oct 2023 | Sao Paulo, Brazil", [
-        "Advanced frontend and backend automation with Java, Selenium, RestAssured, JUnit 5, and Cucumber.",
-        "Embedded quality controls into the Kubernetes migration and Jenkins pipelines, supported by CloudWatch analysis.",
-        "Standardized practices and end-to-end strategies through technical leadership of the QA Chapter.",
+        "Provided technical leadership for the QA Chapter, standardizing practices and end-to-end test strategies with DevOps and development teams.",
+        "Advanced frontend and backend automation with Java, Selenium WebDriver, RestAssured, JUnit 5, and Cucumber, and built CI/CD pipelines with Jenkins.",
+        "Collaborated on migrating applications from Elastic Beanstalk to Kubernetes, embedding quality controls into the process.",
+        "Analyzed defect logs in CloudWatch and monitored production systems, working directly with business teams, Product Owners, and Tech Leads.",
     ]),
     ("Grupo Abril - Senior, Mid-level, and Junior Test Analyst", "Jan 2013 - Oct 2019 | Sao Paulo, Brazil", [
-        "Expanded automated regression coverage with Java, Selenium WebDriver, and JUnit.",
-        "Connected requirements, functional testing, and non-functional validation through BDD/Gherkin scenarios.",
-        "Increased confidence in changes through user acceptance testing and production monitoring.",
+        "Expanded automated regression testing with Java, Selenium WebDriver, and JUnit while progressing from junior to senior analyst.",
+        "Planned scenarios and created BDD/Gherkin scripts, connecting requirements to functional and non-functional tests.",
+        "Supported user acceptance testing and monitored production changes through the change management process (GMUD).",
     ]),
     ("NET / Claro - Junior Test Analyst", "Jul 2009 - Dec 2012 | Sao Paulo, Brazil", [
-        "Covered critical flows with functional, integration, and non-functional testing.",
+        "Validated critical flows with functional, integration, and non-functional testing.",
         "Identified risks in mobile applications and telecommunications migrations before release.",
-        "Improved test and defect traceability with Oracle SQL Developer, SoapUI, TestLink, and Bugzilla.",
+        "Maintained test and defect traceability with Oracle SQL Developer, SoapUI, TestLink, and Bugzilla.",
     ]),
 ]
 
@@ -165,12 +174,12 @@ def job_block(title, meta, bullets):
 def header():
     identity = [
         Paragraph("Marcelo Esperandio Lucio", styles["ResumeName"]),
-        Paragraph("Senior QA Engineer | Test Automation | AI Quality Engineering", styles["ResumeRole"]),
+        Paragraph("Quality Engineer Specialist | AI Quality Engineer<br/>API Automation and Financial Systems", styles["ResumeRole"]),
     ]
     contact = Paragraph(
         "Barueri - SP, Brazil<br/>"
-        "+55 13 99142-9394 | marcelo.esperandio@outlook.com<br/>"
-        "linkedin.com/in/marceloesperandio | github.com/marceloesperandio",
+        "+55 11 92160-0112 | marcelo.esperandio@outlook.com<br/>"
+        "linkedin.com/in/marceloesperandio | github.com/marceloespnd",
         styles["ResumeContact"],
     )
     table = Table([[identity, contact]], colWidths=[105 * mm, 67 * mm])
@@ -206,7 +215,7 @@ def build_resume():
         leftMargin=16 * mm,
         topMargin=14 * mm,
         bottomMargin=17 * mm,
-        title="Marcelo Esperandio Lucio - Senior QA Engineer",
+        title="Marcelo Esperandio Lucio - Quality Engineer Specialist",
         author="Marcelo Esperandio Lucio",
         pageCompression=1,
     )
@@ -216,10 +225,10 @@ def build_resume():
         Spacer(1, 7 * mm),
         section_title("Professional Summary"),
         Paragraph(
-            "Senior QA Engineer with 17 years of experience in software quality, test automation, "
-            "and quality engineering for financial services, telecommunications, media, and technology. "
-            "Focused on integrating quality from early development through production, preventing defects, "
-            "and enabling reliable continuous delivery.",
+            "Quality Engineer Specialist with 17 years in software quality across financial institutions, telecom, and media. "
+            "Specialized in API and integration automation with Java and RestAssured, risk-based strategy, and CI/CD. "
+            "Served as QA Lead at Banco PAN during the migration of credit applications to AWS. Currently developing "
+            "AI tools and agents to reduce testing and acceptance time.",
             styles["ResumeBody"],
         ),
         section_title("Core Expertise"),
@@ -252,6 +261,7 @@ def build_resume():
         section_title("Professional Experience - Continued"),
         job_block(*EXPERIENCE[3]),
         job_block(*EXPERIENCE[4]),
+        job_block(*EXPERIENCE[5]),
         section_title("Technology Stack"),
         Paragraph(
             "<b>Languages:</b> Java, Python, JavaScript<br/>"
@@ -269,7 +279,8 @@ def build_resume():
             styles["ResumeBody"],
         ),
         section_title("Education"),
-        job_block("UNINOVE - Systems Analysis and Development", "Jul 2023 - Dec 2026 | In progress", []),
+        job_block("Coders University - Postgraduate Program in AI Engineering", "Dec 2026 - Dec 2027 | In progress", []),
+        job_block("UNINOVE - Systems Analysis and Development", "Jul 2023 - Dec 2026 | Completed", []),
         job_block("UNINOVE - Computer Systems and Networks", "Jul 2007 - Dec 2009 | Completed", []),
         section_title("Courses & Certifications"),
         Paragraph(

@@ -106,30 +106,39 @@ styles.add(ParagraphStyle(
 
 
 EXPERIENCE = [
-    ("VTAL - Quality Engineer", "Ago 2025 - Mai 2026 | São Paulo - SP", [
-        "Ampliação da cobertura de qualidade em integrações Salesforce FSL e Oracle OSM/SOM, da validação funcional aos contratos entre serviços.",
-        "Automação backend incorporada ao fluxo de entrega para acelerar o feedback sobre regressões.",
-        "Riscos de integração antecipados por testes exploratórios, de APIs e colaboração contínua com desenvolvimento e produto.",
+    ("Novigi Solution - Quality Engineer Specialist", "Jun 2026 - o momento | Barueri - SP | Remoto", [
+        "Desenvolvo ferramentas com abordagem AI First para reduzir o tempo de testes e homologações.",
+        "Crio agentes de IA para otimizar o fluxo de trabalho.",
+        "Automatizo testes de APIs com RestAssured e a validação de scripts de mensageria com simISO e Setis.",
+        "Crio e configuro rebatedores que simulam respostas de transações durante os testes.",
+        "Apoio o time de produtos nos testes de usuário final e comunico o status do projeto em relatórios gerenciais.",
     ]),
-    ("Sinqia - Software Development Engineer in Test (SDET)", "Nov 2023 - Mai 2025 | São Paulo - SP", [
-        "Fortalecimento da estratégia de testes backend, cobrindo requisitos funcionais e não funcionais.",
-        "Execução automatizada integrada ao Azure Pipelines, com qualidade acompanhada pelo SonarQube.",
-        "Maior previsibilidade entre serviços distribuídos por meio de APIs REST, Spring Boot e testes de contrato.",
+    ("VTAL - Quality Engineer", "Ago 2025 - Mai 2026 | São Paulo - SP", [
+        "Ampliei a cobertura de qualidade em integrações Salesforce FSL e Oracle OSM/SOM, da validação funcional aos contratos entre serviços.",
+        "Incorporei a automação de backend ao fluxo de entrega para acelerar o feedback sobre regressões.",
+        "Antecipei riscos de integração com testes exploratórios e de APIs, em colaboração contínua com desenvolvimento e produto.",
+    ]),
+    ("Evertec - Software Development Engineer in Test (SDET)", "Nov 2023 - Mai 2025 | São Paulo - SP", [
+        "Desenvolvi a automação de testes de backend, cobrindo requisitos funcionais e não funcionais, com execução integrada ao Azure Pipelines.",
+        "Criei soluções para agilizar homologações e a geração e validação de dados de teste.",
+        "Desenvolvi APIs com Spring Boot e usei testes de contrato para dar mais previsibilidade à integração entre serviços.",
+        "Monitorei a qualidade do código com SonarQube, identifiquei lacunas e implementei melhorias em processos, técnicas e ferramentas.",
     ]),
     ("Banco PAN - Quality Engineer / Chapter QA", "Out 2019 - Out 2023 | São Paulo - SP", [
-        "Evolução da automação frontend e backend com Java, Selenium, RestAssured, JUnit 5 e Cucumber.",
-        "Controles de qualidade incorporados à migração para Kubernetes e aos pipelines Jenkins, com análise no CloudWatch.",
-        "Padronização de práticas e estratégias ponta a ponta por meio da liderança técnica do Chapter QA.",
+        "Atuei na liderança técnica do Chapter de QA, padronizando práticas e estratégias de teste ponta a ponta com DevOps e desenvolvimento.",
+        "Evoluí a automação de frontend e backend com Java, Selenium WebDriver, RestAssured, JUnit 5 e Cucumber, e construí pipelines CI/CD com Jenkins.",
+        "Colaborei na migração de aplicações do Elastic Beanstalk para Kubernetes, incorporando controles de qualidade ao processo.",
+        "Analisei logs de defeitos no CloudWatch e monitorei sistemas em produção, em contato direto com negócio, Product Owners e Tech Leads.",
     ]),
     ("Grupo Abril - Analista de Testes Sênior, Pleno e Júnior", "Jan 2013 - Out 2019 | São Paulo - SP", [
-        "Expansão da regressão automatizada com Java, Selenium WebDriver e JUnit.",
-        "Cenários BDD/Gherkin conectando requisitos, testes funcionais e validações não funcionais.",
-        "Maior segurança nas mudanças por meio de homologação com usuários e acompanhamento em produção.",
+        "Expandi a regressão automatizada com Java, Selenium WebDriver e JUnit em uma trajetória de analista júnior a sênior.",
+        "Planejei cenários e criei scripts com BDD/Gherkin, conectando requisitos a testes funcionais e não funcionais.",
+        "Acompanhei homologações com usuários finais e monitorei mudanças em produção (GMUD).",
     ]),
     ("NET / Claro - Analista de Testes Júnior", "Jul 2009 - Dez 2012 | São Paulo - SP", [
-        "Cobertura de fluxos críticos com testes funcionais, integrados e não funcionais.",
-        "Riscos em aplicações móveis e migrações de telecomunicações identificados antes da entrega.",
-        "Rastreabilidade de testes e defeitos com Oracle SQL Developer, SoapUI, TestLink e Bugzilla.",
+        "Validei fluxos críticos com testes funcionais, integrados e não funcionais.",
+        "Identifiquei riscos em aplicações móveis e migrações de telecomunicações antes da entrega.",
+        "Mantive a rastreabilidade de testes e defeitos com Oracle SQL Developer, SoapUI, TestLink e Bugzilla.",
     ]),
 ]
 
@@ -163,12 +172,12 @@ def job_block(title, meta, bullets):
 def header():
     identity = [
         Paragraph("Marcelo Esperândio Lúcio", styles["ResumeName"]),
-        Paragraph("Senior QA Engineer | Test Automation | AI Quality Engineering", styles["ResumeRole"]),
+        Paragraph("Quality Engineer Specialist | AI Quality Engineer<br/>Automação de APIs e Sistemas Financeiros", styles["ResumeRole"]),
     ]
     contact = Paragraph(
         "Barueri - SP, Brasil<br/>"
-        "+55 13 99142-9394 | marcelo.esperandio@outlook.com<br/>"
-        "linkedin.com/in/marceloesperandio | github.com/marceloesperandio",
+        "+55 11 92160-0112 | marcelo.esperandio@outlook.com<br/>"
+        "linkedin.com/in/marceloesperandio | github.com/marceloespnd",
         styles["ResumeContact"],
     )
     table = Table([[identity, contact]], colWidths=[105 * mm, 67 * mm])
@@ -204,7 +213,7 @@ def build_resume():
         leftMargin=16 * mm,
         topMargin=14 * mm,
         bottomMargin=17 * mm,
-        title="Marcelo Esperândio Lúcio - Senior QA Engineer",
+        title="Marcelo Esperândio Lúcio - Quality Engineer Specialist",
         author="Marcelo Esperândio Lúcio",
         subject="Currículo profissional",
         pageCompression=1,
@@ -215,10 +224,10 @@ def build_resume():
         Spacer(1, 7 * mm),
         section_title("Resumo Profissional"),
         Paragraph(
-            "Senior QA Engineer com 17 anos de experiência em qualidade de software, automação de testes e "
-            "construção de processos de qualidade nos setores financeiro, telecomunicações, mídia e tecnologia. "
-            "Atuação ponta a ponta, integrando QA desde as etapas iniciais do desenvolvimento até a produção, "
-            "com foco em prevenção de falhas, testes de APIs, contratos e entrega contínua.",
+            "Quality Engineer Specialist com 17 anos em qualidade de software, com atuação em instituições financeiras, "
+            "telecom e mídia. Especialista em automação de APIs e integrações com Java e RestAssured, estratégia baseada em "
+            "risco e CI/CD. Fui QA Lead no Banco PAN durante a migração de aplicações de crédito para a AWS. Hoje desenvolvo "
+            "ferramentas e agentes de IA para reduzir o tempo de testes e homologações.",
             styles["ResumeBody"],
         ),
         section_title("Principais Competências"),
@@ -251,6 +260,7 @@ def build_resume():
         section_title("Experiência Profissional - Continuação"),
         job_block(*EXPERIENCE[3]),
         job_block(*EXPERIENCE[4]),
+        job_block(*EXPERIENCE[5]),
         section_title("Stack Técnica"),
         Paragraph(
             "<b>Linguagens:</b> Java, Python, JavaScript<br/>"
@@ -268,7 +278,8 @@ def build_resume():
             styles["ResumeBody"],
         ),
         section_title("Formação Acadêmica"),
-        job_block("UNINOVE - Análise e Desenvolvimento de Sistemas", "Jul 2023 - Dez 2026 | Em andamento", []),
+        job_block("Coders University - Pós-graduação em Engenharia de IA", "Dez 2026 - Dez 2027 | Em andamento", []),
+        job_block("UNINOVE - Análise e Desenvolvimento de Sistemas", "Jul 2023 - Dez 2026 | Concluído", []),
         job_block("UNINOVE - Sistemas e Redes de Computador", "Jul 2007 - Dez 2009 | Concluído", []),
         section_title("Cursos e Certificações"),
         Paragraph(

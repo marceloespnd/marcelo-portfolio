@@ -7,6 +7,9 @@ import {
   Bot,
   Briefcase,
   CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
   Cloud,
   Code,
   Code2,
@@ -35,12 +38,15 @@ const socialImage = `${siteUrl}images/social-card.svg`
 
 const profile = {
   name: 'Marcelo Esperândio Lúcio',
-  title: 'Quality Engineer Specialist · Senior QA Engineer · SDET',
+  title: {
+    PT: 'Quality Engineer Specialist · AI Quality Engineer · APIs e Sistemas Financeiros',
+    EN: 'Quality Engineer Specialist · AI Quality Engineer · APIs and Financial Systems'
+  },
   location: 'Barueri - SP, Brasil',
   email: 'marcelo.esperandio@outlook.com',
   whatsapp: '5511921600112',
   linkedin: 'https://linkedin.com/in/marceloesperandio',
-  github: 'https://github.com/marceloesperandio',
+  github: 'https://github.com/marceloespnd',
   photo: imagePath('marcelo-profile.jpg'),
   resume: {
     PT: `${import.meta.env.BASE_URL}curriculo-marcelo-esperandio.pdf`,
@@ -59,16 +65,16 @@ const getCareerYears = () => {
 
 const seoContent = {
   PT: {
-    title: 'Marcelo Esperândio Lúcio | Senior QA Engineer',
-    description: 'Senior QA Engineer com foco em automação, APIs, CI/CD e qualidade aplicada a integrações e sistemas críticos.',
-    ogTitle: 'Marcelo Esperândio Lúcio | Senior QA Engineer',
+    title: 'Marcelo Esperândio Lúcio | Quality Engineer Specialist',
+    description: 'Quality Engineer Specialist e SDET com foco em automação de APIs, CI/CD, sistemas financeiros e IA aplicada a testes.',
+    ogTitle: 'Marcelo Esperândio Lúcio | Quality Engineer Specialist',
     ogDescription: 'Estratégias de qualidade, automação e prevenção de falhas para times que precisam de releases mais confiáveis.',
     locale: 'pt_BR'
   },
   EN: {
-    title: 'Marcelo Esperândio Lúcio | Senior QA Engineer & SDET',
-    description: 'Senior QA Engineer focused on automation, APIs, CI/CD, and quality strategies for critical systems and integrations.',
-    ogTitle: 'Marcelo Esperândio Lúcio | Senior QA Engineer & SDET',
+    title: 'Marcelo Esperândio Lúcio | Quality Engineer Specialist',
+    description: 'Quality Engineer Specialist and SDET focused on API automation, CI/CD, financial systems, and AI applied to testing.',
+    ogTitle: 'Marcelo Esperândio Lúcio | Quality Engineer Specialist',
     ogDescription: 'Quality strategy, test automation, and defect prevention for teams that need more reliable releases.',
     locale: 'en_US'
   }
@@ -84,7 +90,7 @@ const content = {
   PT: {
     languageAria: 'Selecionar idioma',
     nav: ['Início', 'Sobre mim', 'Estudos de caso', 'Tecnologias', 'Experiência', 'Cursos', 'Formação', 'Contato'],
-    heroText: years => `Atuando há ${years} anos especificamente em qualidade de software. Automação e estratégia de testes para integrações críticas e entregas confiáveis.`,
+    heroText: years => `Há ${years} anos em qualidade de software, com atuação em instituições financeiras, telecom e mídia. Uno automação de APIs, estratégia baseada em risco e agentes de IA para tornar as entregas mais confiáveis.`,
     talkButton: 'Conversar pelo WhatsApp',
     resumeButton: 'Baixar currículo',
     stats: ['Anos acelerando qualidade em software', 'Grandes empresas na trajetória', 'Tecnologias e ferramentas aplicadas', 'Setores críticos atendidos'],
@@ -96,30 +102,30 @@ const content = {
     caseLabels: ['Desafio', 'Decisão técnica', 'Entrega'],
     cases: [
       {
-        title: 'Qualidade Ponta a Ponta | Oracle & Salesforce | VTAL',
+        title: 'Qualidade ponta a ponta em Oracle e Salesforce | V.tal',
         labels: ['Desafio', 'Estratégia e influência técnica', 'Resultados'],
-        context: 'Garantir a qualidade dos fluxos críticos entre Oracle OSM, Salesforce Sales Cloud, MuleSoft e Salesforce Service Cloud, conciliando os testes de regressão com as entregas contínuas das sprints.',
-        approach: 'Como Engenheiro de Qualidade Sênior, contribuí ativamente para o direcionamento da estratégia de testes, apoiando o time no mapeamento das integrações, na identificação de riscos e na priorização dos cenários críticos.',
-        approachDetails: <>Em conjunto, adotamos uma abordagem baseada em riscos, combinando <strong>automação de testes backend e frontend, testes E2E, exploratórios e de contrato</strong>, buscando otimizar o esforço de validação e ampliar a confiabilidade das integrações.</>,
-        result: 'Ampliação da cobertura dos fluxos críticos, otimização dos processos de regressão e maior eficiência na conciliação entre a validação dos sistemas existentes e as novas entregas das sprints.',
+        context: 'Garantir a qualidade dos fluxos críticos entre Oracle OSM, MuleSoft e Salesforce (Sales Cloud e Service Cloud), conciliando a regressão com as entregas contínuas das sprints.',
+        approach: 'Ajudei a direcionar a estratégia de testes com base em risco: mapeei integrações com o time, identifiquei riscos e priorizei os cenários críticos.',
+        approachDetails: <>Combinamos <strong>automação de backend e frontend com testes E2E, exploratórios e de contrato</strong>.</>,
+        result: 'Maior cobertura dos fluxos críticos e regressão mais eficiente, conciliando a validação dos sistemas existentes com as novas entregas.',
         stack: ['Oracle OSM', 'Salesforce Sales Cloud', 'MuleSoft', 'Salesforce Service Cloud']
       },
       {
-        title: 'Estratégia de Automação de Testes para APIs e Serviços | Banco BTG Pactual',
+        title: 'Automação de testes para APIs e serviços | Banco BTG Pactual (via Evertec)',
         labels: ['Desafio', 'Estratégia e influência técnica', 'Resultados'],
-        context: 'Estruturar uma estratégia de automação de testes para APIs e serviços distribuídos em um ambiente com baixa maturidade de automação. O principal objetivo era elevar a qualidade das entregas, reduzir o esforço manual e identificar oportunidades de otimização dos ciclos de teste.',
-        approach: <>Contribuí ativamente para a evolução da estratégia de qualidade, identificando fluxos críticos e oportunidades de automação. Atuei no desenvolvimento de testes automatizados de APIs e na construção de soluções utilizando <strong>Java e Spring Boot</strong>, facilitando a geração e o gerenciamento de massas de teste, tornando as validações mais ágeis, consistentes e reutilizáveis.</>,
-        approachDetails: 'A abordagem priorizou a automação dos cenários de maior risco e impacto para o negócio, buscando maior eficiência e confiabilidade nos processos de validação.',
-        result: 'Implementação de testes automatizados de APIs no fluxo de entrega, otimização da preparação de massas de teste e centralização do acompanhamento dos indicadores de qualidade, contribuindo para maior visibilidade, agilidade e confiabilidade das entregas.',
+        context: 'Estruturar a automação de testes de APIs e serviços distribuídos em um ambiente com baixa maturidade de automação, para elevar a qualidade das entregas e reduzir o esforço manual.',
+        approach: 'Identifiquei os fluxos críticos e priorizei a automação dos cenários de maior risco e impacto para o negócio.',
+        approachDetails: <>Desenvolvi testes automatizados de APIs e soluções em <strong>Java e Spring Boot</strong> para gerar e gerenciar massas de teste reutilizáveis.</>,
+        result: 'Testes de APIs incorporados ao fluxo de entrega, preparação de massas mais ágil e indicadores de qualidade centralizados.',
         stack: ['Java', 'Spring Boot', 'APIs REST', 'Automação de testes']
       },
       {
-        title: 'Liderança Técnica em QA | Automação, Cloud AWS, CI/CD e Qualidade de Software | Banco PAN',
+        title: 'Liderança técnica de QA na migração para AWS | Banco PAN',
         labels: ['Desafio', 'Estratégia e liderança técnica', 'Resultados'],
-        context: <>Garantir a qualidade e a estabilidade dos processos críticos de concessão e manutenção de crédito durante a migração das aplicações para a <strong>AWS Cloud</strong>. O cenário envolvia um barramento de crédito com fluxos transacionais integrados, exigindo validações entre frontend e backend para assegurar a consistência das solicitações, avaliações e resultados das operações de crédito.</>,
-        approach: <>Como <strong>QA Lead</strong>, atuei no direcionamento da estratégia de qualidade, apoiando o time na definição das abordagens de testes e na evolução da automação. Integramos testes automatizados utilizando <strong>Java, Selenium e RestAssured</strong> aos pipelines <strong>Jenkins</strong>, incorporando o <strong>SonarQube</strong> para apoiar a análise estática de código e o acompanhamento da qualidade técnica das entregas.</>,
-        approachDetails: 'A estratégia contemplou testes funcionais e não funcionais, priorizando os fluxos críticos de negócio e a validação das integrações durante o processo de migração para a nuvem.',
-        result: <>Ampliação da cobertura automatizada de frontend, backend e fluxos integrados, com execução de testes progressivos e de regressão em pipelines <strong>CI/CD</strong>. A atuação conjunta com os times de <strong>Arquitetura e DevOps</strong> contribuiu para maior visibilidade da qualidade, identificação antecipada de falhas e redução dos riscos associados à migração das aplicações para AWS.</>,
+        context: 'Manter a estabilidade dos processos de concessão e manutenção de crédito durante a migração das aplicações para a AWS, em um barramento com fluxos transacionais integrados.',
+        approach: 'Como QA Lead, direcionei a estratégia de testes funcionais e não funcionais, priorizando os fluxos críticos de negócio e as integrações.',
+        approachDetails: <>Integramos testes em <strong>Java, Selenium e RestAssured</strong> aos pipelines <strong>Jenkins</strong>, com análise estática de código no <strong>SonarQube</strong>.</>,
+        result: 'Maior cobertura automatizada de frontend, backend e integrações, com regressão executada em CI/CD. Junto a Arquitetura e DevOps, antecipamos falhas e reduzimos os riscos da migração.',
         stack: ['Java', 'Selenium', 'RestAssured', 'AWS', 'Jenkins', 'SonarQube', 'CI/CD']
       }
     ],
@@ -164,53 +170,51 @@ const content = {
       }
     ],
     experiences: [
-      { company: 'V.tal', role: 'Quality Engineer', employment: 'Tempo integral', year: 'Ago/2025 - Mai/2026', highlights: ['Ampliação da cobertura de qualidade em integrações Salesforce FSL e Oracle OSM/SOM, da validação funcional aos contratos entre serviços.', 'Automação backend incorporada ao fluxo de entrega para acelerar o feedback sobre regressões.', 'Riscos de integração antecipados por testes exploratórios, de APIs e colaboração contínua com desenvolvimento e produto.'] },
+      { company: 'Novigi Solution', role: 'Quality Engineer Specialist', employment: 'Tempo integral', location: 'Barueri, São Paulo, Brasil · Remoto', year: 'Jun/2026 - o momento', tools: ['Agentes de IA', 'simISO', 'Setis', 'RestAssured'], highlights: [
+        'Desenvolvo ferramentas com abordagem AI First para reduzir o tempo de testes e homologações.',
+        'Crio agentes de IA para otimizar o fluxo de trabalho.',
+        'Automatizo testes de APIs com RestAssured e a validação de scripts de mensageria com simISO e Setis.',
+        'Crio e configuro rebatedores que simulam respostas de transações durante os testes.',
+        'Apoio o time de produtos nos testes de usuário final e comunico o status do projeto em relatórios gerenciais.'
+      ] },
+      { company: 'V.tal', role: 'Quality Engineer', employment: 'Tempo integral', year: 'Ago/2025 - Mai/2026', highlights: [
+        'Ampliei a cobertura de qualidade em integrações Salesforce FSL e Oracle OSM/SOM, da validação funcional aos contratos entre serviços.',
+        'Incorporei a automação de backend ao fluxo de entrega para acelerar o feedback sobre regressões.',
+        'Antecipei riscos de integração com testes exploratórios e de APIs, em colaboração contínua com desenvolvimento e produto.'
+      ] },
       { company: 'Evertec', role: 'Software Development Engineer in Test (SDET)', employment: 'Tempo integral', location: 'São Paulo, Brasil · Remoto', year: 'Nov/2023 - Mai/2025', tools: ['RestAssured', 'AWS Web Services', 'BDD', 'Gherkin', 'Azure DevOps', 'Confluence', 'Jira', 'JMeter', 'Postman', 'Insomnia', 'SoapUI', 'Spring Boot', 'Mockito', 'JUnit', 'Teste unitário'], highlights: [
-        'Desenvolvimento de automação de testes para backend.',
-        'Execução de testes funcionais e não funcionais.',
-        'Criação e manutenção de pipelines CI/CD utilizando Azure Pipelines.',
-        'Criação de soluções para otimização de homologações, geração e validação de dados.',
-        'Monitoramento da qualidade do código com SonarQube.',
-        'Mapeamento de necessidades dos desenvolvedores e stakeholders.',
-        'Identificação e análise de gaps de qualidade.',
-        'Desenvolvimento de APIs com Spring Boot.',
-        'Elaboração de documentação técnica e fluxos de processo.',
-        'Implementação de melhorias em processos, técnicas e ferramentas da equipe e da operação, com foco no aprimoramento contínuo da qualidade.',
-        'Experiência em metodologias ágeis, com foco em Kanban.'
+        'Desenvolvi a automação de testes de backend, cobrindo requisitos funcionais e não funcionais, com execução integrada ao Azure Pipelines.',
+        'Criei soluções para agilizar homologações e a geração e validação de dados de teste.',
+        'Desenvolvi APIs com Spring Boot e usei testes de contrato para dar mais previsibilidade à integração entre serviços.',
+        'Monitorei a qualidade do código com SonarQube, identifiquei lacunas e implementei melhorias em processos, técnicas e ferramentas.',
+        'Mapeei necessidades de desenvolvedores e stakeholders e elaborei documentação técnica e fluxos de processo, em ambiente Kanban.'
       ] },
       { company: 'Banco PAN', role: 'Quality Engineer | Automação de Testes, Performance e CI/CD', year: 'Out/2019 - Out/2023', tools: ['Selenium', 'RestAssured', 'JUnit', 'BDD', 'Gherkin', 'Cucumber', 'Allure', 'Zephyr', 'AWS Web Services', 'Azure DevOps', 'Jenkins', 'Confluence', 'Jira', 'MySQL', 'Athena', 'DynamoDB'], highlights: [
-        'Atuação desde o início do ciclo de desenvolvimento de software.',
-        'Validação de implantações em ambientes de produção.',
-        'Elaboração de estratégias de testes adequadas às diferentes necessidades das entregas.',
-        'Execução de testes funcionais (ponta a ponta, testes de fumaça e testes de componentes) e não funcionais (performance).',
-        'Automação de testes utilizando Java, Selenium WebDriver, RestAssured, JUnit 5 e Cucumber.',
-        'Geração de massas de dados para testes com SQL, NoSQL e ETL (Athena).',
-        'Colaboração na migração de aplicações de Elastic Beanstalk para Kubernetes.',
-        'Análise de logs de defeitos utilizando CloudWatch e monitoramento de sistemas em produção.',
-        'Liderança como QA e Chapter QA, colaborando com equipes de DevOps e desenvolvimento em ambientes ágeis (Kanban/Scrum).',
-        'Construção de pipelines CI/CD com Jenkins e participação no processo de entrega contínua.',
-        'Forte integração com stakeholders, incluindo áreas de negócios, Product Owners, Tech Leads e desenvolvedores.'
+        'Atuei na liderança técnica do Chapter de QA, padronizando práticas e estratégias de teste ponta a ponta com DevOps e desenvolvimento.',
+        'Defini estratégias de teste adequadas a cada entrega, do início do desenvolvimento à validação em produção.',
+        'Evoluí a automação de frontend e backend com Java, Selenium WebDriver, RestAssured, JUnit 5 e Cucumber, e construí pipelines CI/CD com Jenkins.',
+        'Colaborei na migração de aplicações do Elastic Beanstalk para Kubernetes, incorporando controles de qualidade ao processo.',
+        'Executei testes funcionais (ponta a ponta, fumaça e componentes) e de performance, com massas de dados geradas em SQL, NoSQL e Athena.',
+        'Analisei logs de defeitos no CloudWatch e monitorei sistemas em produção, em contato direto com negócio, Product Owners e Tech Leads.'
       ] },
       { company: 'Grupo Abril', role: 'Analista de testes sênior | pleno | júnior', employment: 'Tempo integral', location: 'São Paulo, Brasil', year: 'Jan/2013 - Out/2019', positions: [
         { role: 'Analista de testes sênior', period: 'Set/2016 - Out/2019', mode: 'Híbrido' },
-        { role: 'Analista de testes pleno', period: 'Set/2014 - Set/2016', mode: 'Presencial', highlights: ['Automação de testes com Java, Selenium WebDriver e JUnit.', 'Execução de testes funcionais e não funcionais manuais.', 'Criação de scripts de teste com BDD/Gherkin e planejamento de cenários de testes.', 'Acompanhamento de homologação com o usuário final e monitoramento de mudanças em produção (GMUD).'], tools: ['Sikuli', 'MySQL'] },
-        { role: 'Analista de testes júnior', period: 'Jan/2013 - Set/2014', mode: 'Presencial', highlights: ['Planejamento de testes e criação de cenários para execução manual de testes funcionais e não funcionais.', 'Reporte de defeitos e status de testes para as equipes técnicas e de negócios.'] }
+        { role: 'Analista de testes pleno', period: 'Set/2014 - Set/2016', mode: 'Presencial', highlights: ['Automatizei testes com Java, Selenium WebDriver e JUnit.', 'Planejei cenários e criei scripts com BDD/Gherkin, conectando requisitos a testes funcionais e não funcionais.', 'Acompanhei homologações com usuários finais e monitorei mudanças em produção (GMUD).'], tools: ['Sikuli', 'MySQL'] },
+        { role: 'Analista de testes júnior', period: 'Jan/2013 - Set/2014', mode: 'Presencial', highlights: ['Planejei e executei cenários de testes funcionais e não funcionais.', 'Reportei defeitos e o status dos testes às equipes técnicas e de negócios.'] }
       ], tools: ['Selenium', 'Salesforce', 'Mantis', 'TestLink', 'SQL Developer', 'SoapUI'], highlights: [
-        'Automação de testes utilizando Java, Selenium WebDriver e JUnit.',
-        'Execução de testes funcionais e não funcionais de forma manual.',
-        'Criação de scripts de teste com BDD/Gherkin e planejamento de cenários de teste.',
-        'Acompanhamento de homologações com o usuário final e monitoramento de mudanças em produção (GMUD).'
+        'Expandi a regressão automatizada com Java, Selenium WebDriver e JUnit em uma trajetória de analista júnior a sênior.'
       ] },
-      { company: 'NET / Claro', role: 'Analista de Testes Júnior', year: 'Jul/2009 - Dez/2012', highlights: ['Cobertura de fluxos críticos com testes funcionais, integrados e não funcionais.', 'Riscos em aplicações móveis e migrações de telecomunicações identificados antes da entrega.', 'Rastreabilidade de testes e defeitos com Oracle SQL Developer, SoapUI, TestLink e Bugzilla.'] }
+      { company: 'NET / Claro', role: 'Analista de Testes Júnior', year: 'Jul/2009 - Dez/2012', highlights: [
+        'Validei fluxos críticos com testes funcionais, integrados e não funcionais.',
+        'Identifiquei riscos em aplicações móveis e migrações de telecomunicações antes da entrega.',
+        'Mantive a rastreabilidade de testes e defeitos com Oracle SQL Developer, SoapUI, TestLink e Bugzilla.'
+      ] }
     ],
     certifications: [
       { name: 'QA Practitioner' },
-      { name: 'Automação de Testes com Selenium WebDriver' },
-      { name: 'Automação de APIs com RestAssured' },
-      { name: 'BDD com Cucumber' },
       { name: 'Gestão e Desenvolvimento Agile para QA' },
       { name: 'Liderar com Inteligência Emocional' },
-      { name: 'Agila QA Planning' },
+      { name: 'Agile QA Planning' },
       { name: 'Testes funcionais com Selenium WebDriver: Do básico ao GRID' },
       { name: 'Dominando Postman em 10 passos' },
       { name: 'Testando API Rest com REST-assured' },
@@ -224,14 +228,15 @@ const content = {
       { name: 'Inglês', proficiency: 'Leitura técnica e evolução contínua para comunicação profissional' }
     ],
     education: [
-      { title: 'Análise e Desenvolvimento de Sistemas', place: 'UNINOVE', period: 'Jul/2023 - Dez/2026', status: 'Em andamento' },
+      { title: 'Pós-graduação em Engenharia de IA', place: 'Coders University', period: 'Dez/2026 - Dez/2027', status: 'Em andamento' },
+      { title: 'Análise e Desenvolvimento de Sistemas', place: 'UNINOVE', period: 'Jul/2023 - Dez/2026', status: 'Concluído' },
       { title: 'Sistemas e Redes de Computador', place: 'UNINOVE', period: 'Jul/2007 - Dez/2009', status: 'Concluído' }
     ]
   },
   EN: {
     languageAria: 'Select language',
     nav: ['Home', 'About me', 'Case studies', 'Technologies', 'Experience', 'Courses', 'Education', 'Contact'],
-    heroText: years => `${years} years dedicated to software quality. Test automation and strategy for critical integrations and reliable releases.`,
+    heroText: years => `${years} years in software quality across financial institutions, telecom, and media. I combine API automation, risk-based strategy, and AI agents to make releases more reliable.`,
     talkButton: 'Chat on WhatsApp',
     resumeButton: 'Download resume',
     stats: ['Years in software quality', 'Enterprise companies worked with', 'Technologies and tools used', 'Critical industries served'],
@@ -243,30 +248,30 @@ const content = {
     caseLabels: ['Challenge', 'Technical decision', 'Delivery'],
     cases: [
       {
-        title: 'End-to-End Quality | Oracle & Salesforce | VTAL',
+        title: 'End-to-end quality across Oracle and Salesforce | V.tal',
         labels: ['Challenge', 'Strategy and technical influence', 'Results'],
-        context: 'Ensure the quality of critical workflows across Oracle OSM, Salesforce Sales Cloud, MuleSoft, and Salesforce Service Cloud, balancing regression testing with continuous delivery throughout each sprint.',
-        approach: 'As a Senior Quality Engineer, I actively helped shape the test strategy, supporting the team in mapping integrations, identifying risks, and prioritizing critical scenarios.',
-        approachDetails: <>Together, we adopted a risk-based approach, combining <strong>backend and frontend test automation with end-to-end, exploratory, and contract testing</strong> to optimize validation efforts and improve integration reliability.</>,
-        result: 'Expanded coverage of critical workflows, streamlined regression testing, and improved efficiency in balancing validation of existing systems with new functionality delivered in each sprint.',
+        context: 'Ensure the quality of critical workflows across Oracle OSM, MuleSoft, and Salesforce (Sales Cloud and Service Cloud) while balancing regression testing with continuous sprint deliveries.',
+        approach: 'I helped shape a risk-based test strategy: mapping integrations with the team, identifying risks, and prioritizing critical scenarios.',
+        approachDetails: <>We combined <strong>backend and frontend automation with end-to-end, exploratory, and contract testing</strong>.</>,
+        result: 'Broader coverage of critical workflows and more efficient regression testing, balancing validation of existing systems with new deliveries.',
         stack: ['Oracle OSM', 'Salesforce Sales Cloud', 'MuleSoft', 'Salesforce Service Cloud']
       },
       {
-        title: 'Test Automation Strategy for APIs and Services | Banco BTG Pactual',
+        title: 'Test automation for APIs and services | Banco BTG Pactual (via Evertec)',
         labels: ['Challenge', 'Strategy and technical influence', 'Results'],
-        context: 'Establish a test automation strategy for APIs and distributed services in an environment with limited test automation maturity. The main goal was to improve delivery quality, reduce manual effort, and identify opportunities to optimize testing cycles.',
-        approach: <>I actively contributed to the evolution of the quality strategy by identifying critical workflows and automation opportunities. I developed automated API tests and built solutions using <strong>Java and Spring Boot</strong> to simplify test data generation and management, making validation processes faster, more consistent, and easier to reuse.</>,
-        approachDetails: 'The approach prioritized automation of scenarios with the greatest risk and business impact, aiming to improve efficiency and reliability in validation processes.',
-        result: 'Implemented automated API tests in the delivery workflow, streamlined test data preparation, and centralized quality metrics tracking, improving visibility into quality and enabling faster, more reliable delivery.',
+        context: 'Establish test automation for APIs and distributed services in an environment with limited automation maturity, to improve delivery quality and reduce manual effort.',
+        approach: 'I identified critical workflows and prioritized automation of the scenarios with the greatest risk and business impact.',
+        approachDetails: <>I developed automated API tests and <strong>Java and Spring Boot</strong> solutions to generate and manage reusable test data.</>,
+        result: 'API tests embedded in the delivery workflow, faster test data preparation, and centralized quality metrics.',
         stack: ['Java', 'Spring Boot', 'REST APIs', 'Test Automation']
       },
       {
-        title: 'Technical QA Leadership | Automation, AWS Cloud, CI/CD, and Software Quality | Banco PAN',
+        title: 'Technical QA leadership in an AWS migration | Banco PAN',
         labels: ['Challenge', 'Strategy and technical leadership', 'Results'],
-        context: <>Ensure the quality and stability of critical credit origination and servicing processes during the migration of applications to <strong>the AWS Cloud</strong>. The environment included a credit integration bus with interconnected transactional workflows, requiring frontend and backend validation to ensure consistency across credit applications, assessments, and transaction outcomes.</>,
-        approach: <>As <strong>the QA Lead</strong>, I helped shape the quality strategy, supporting the team in defining testing approaches and expanding automation. We integrated automated tests using <strong>Java, Selenium, and RestAssured</strong> into <strong>Jenkins</strong> pipelines, incorporating <strong>SonarQube</strong> to support static code analysis and monitor the technical quality of releases.</>,
-        approachDetails: 'The strategy covered functional and non-functional testing, prioritizing critical business workflows and integration validation throughout the cloud migration.',
-        result: <>Expanded automated coverage of frontend, backend, and integrated workflows, with tests for new functionality and regression tests running in <strong>CI/CD</strong> pipelines. Collaboration with <strong>Architecture and DevOps</strong> teams improved quality visibility, enabled earlier defect detection, and reduced risks associated with migrating applications to AWS.</>,
+        context: 'Keep credit origination and servicing processes stable while applications migrated to AWS, in a credit integration bus with interconnected transactional workflows.',
+        approach: 'As QA Lead, I directed the functional and non-functional test strategy, prioritizing critical business workflows and integrations.',
+        approachDetails: <>We integrated <strong>Java, Selenium, and RestAssured</strong> tests into <strong>Jenkins</strong> pipelines, with static code analysis in <strong>SonarQube</strong>.</>,
+        result: 'Broader automated coverage of frontend, backend, and integrations, with regression running in CI/CD. Together with Architecture and DevOps, we detected failures earlier and reduced migration risks.',
         stack: ['Java', 'Selenium', 'RestAssured', 'AWS', 'Jenkins', 'SonarQube', 'CI/CD']
       }
     ],
@@ -305,53 +310,51 @@ const content = {
       }
     ],
     experiences: [
-      { company: 'V.tal', role: 'Quality Engineer', employment: 'Full-time', year: 'Aug/2025 - May/2026', highlights: ['Expanded quality coverage across Salesforce FSL and Oracle OSM/SOM integrations, from functional validation to service contracts.', 'Embedded backend automation into the delivery flow to accelerate regression feedback.', 'Anticipated integration risks through exploratory and API testing in continuous collaboration with engineering and product.'] },
+      { company: 'Novigi Solution', role: 'Quality Engineer Specialist', employment: 'Full-time', location: 'Barueri, São Paulo, Brazil · Remote', year: 'Jun/2026 - Present', tools: ['AI agents', 'simISO', 'Setis', 'RestAssured'], highlights: [
+        'Develop tools with an AI-first approach to reduce testing and acceptance time.',
+        'Create AI agents to optimize the workflow.',
+        'Automate API tests with RestAssured and the validation of messaging scripts with simISO and Setis.',
+        'Create and configure stubs that simulate transaction responses during testing.',
+        'Support the product team in end-user testing and communicate project status through management reports.'
+      ] },
+      { company: 'V.tal', role: 'Quality Engineer', employment: 'Full-time', year: 'Aug/2025 - May/2026', highlights: [
+        'Expanded quality coverage across Salesforce FSL and Oracle OSM/SOM integrations, from functional validation to service contracts.',
+        'Embedded backend automation into the delivery flow to accelerate regression feedback.',
+        'Anticipated integration risks through exploratory and API testing, in continuous collaboration with engineering and product.'
+      ] },
       { company: 'Evertec', role: 'Software Development Engineer in Test (SDET)', employment: 'Full-time', location: 'São Paulo, Brazil · Remote', year: 'Nov/2023 - May/2025', tools: ['RestAssured', 'AWS Web Services', 'BDD', 'Gherkin', 'Azure DevOps', 'Confluence', 'Jira', 'JMeter', 'Postman', 'Insomnia', 'SoapUI', 'Spring Boot', 'Mockito', 'JUnit', 'Unit testing'], highlights: [
-        'Developed backend test automation.',
-        'Executed functional and non-functional tests.',
-        'Created and maintained CI/CD pipelines using Azure Pipelines.',
-        'Created solutions to streamline acceptance testing, data generation, and data validation.',
-        'Monitored code quality with SonarQube.',
-        'Identified developer and stakeholder needs.',
-        'Identified and analyzed quality gaps.',
-        'Developed APIs with Spring Boot.',
-        'Produced technical documentation and process flows.',
-        'Improved team and operational processes, techniques, and tools, with a focus on continuous quality improvement.',
-        'Worked with agile methodologies, focusing on Kanban.'
+        'Developed backend test automation covering functional and non-functional requirements, with execution integrated into Azure Pipelines.',
+        'Created solutions to streamline acceptance testing and the generation and validation of test data.',
+        'Developed APIs with Spring Boot and used contract testing to make service integrations more predictable.',
+        'Monitored code quality with SonarQube, identified gaps, and implemented improvements to processes, techniques, and tools.',
+        'Mapped developer and stakeholder needs and produced technical documentation and process flows in a Kanban environment.'
       ] },
       { company: 'Banco PAN', role: 'Quality Engineer | Test Automation, Performance and CI/CD', year: 'Oct/2019 - Oct/2023', tools: ['Selenium', 'RestAssured', 'JUnit', 'BDD', 'Gherkin', 'Cucumber', 'Allure', 'Zephyr', 'AWS Web Services', 'Azure DevOps', 'Jenkins', 'Confluence', 'Jira', 'MySQL', 'Athena', 'DynamoDB'], highlights: [
-        'Contributed to quality assurance from the earliest stages of the software development lifecycle.',
-        'Validated deployments in production environments.',
-        'Designed test strategies tailored to different delivery requirements.',
-        'Executed functional tests (end-to-end, smoke tests, and component tests) and non-functional tests (performance).',
-        'Automated tests using Java, Selenium WebDriver, RestAssured, JUnit 5, and Cucumber.',
-        'Generated test datasets using SQL, NoSQL, and ETL (Athena).',
-        'Collaborated on migrating applications from Elastic Beanstalk to Kubernetes.',
-        'Analyzed defect logs using CloudWatch and monitored production systems.',
-        'Provided QA and QA Chapter leadership, collaborating with DevOps and development teams in agile environments (Kanban/Scrum).',
-        'Built CI/CD pipelines with Jenkins and participated in continuous delivery.',
-        'Worked closely with stakeholders, including business teams, Product Owners, Tech Leads, and developers.'
+        'Provided technical leadership for the QA Chapter, standardizing practices and end-to-end test strategies with DevOps and development teams.',
+        'Defined test strategies suited to each delivery, from early development through production validation.',
+        'Advanced frontend and backend automation with Java, Selenium WebDriver, RestAssured, JUnit 5, and Cucumber, and built CI/CD pipelines with Jenkins.',
+        'Collaborated on migrating applications from Elastic Beanstalk to Kubernetes, embedding quality controls into the process.',
+        'Executed functional (end-to-end, smoke, and component) and performance tests, with test data generated using SQL, NoSQL, and Athena.',
+        'Analyzed defect logs in CloudWatch and monitored production systems, working directly with business teams, Product Owners, and Tech Leads.'
       ] },
       { company: 'Grupo Abril', role: 'Senior | Mid-level | Junior Test Analyst', employment: 'Full-time', location: 'São Paulo, Brazil', year: 'Jan/2013 - Oct/2019', positions: [
         { role: 'Senior Test Analyst', period: 'Sep/2016 - Oct/2019', mode: 'Hybrid' },
-        { role: 'Mid-level Test Analyst', period: 'Sep/2014 - Sep/2016', mode: 'On-site', highlights: ['Automated tests using Java, Selenium WebDriver, and JUnit.', 'Executed manual functional and non-functional tests.', 'Created test scripts using BDD/Gherkin and planned test scenarios.', 'Supported user acceptance testing and monitored production changes through the change management process (GMUD).'], tools: ['Sikuli', 'MySQL'] },
-        { role: 'Junior Test Analyst', period: 'Jan/2013 - Sep/2014', mode: 'On-site', highlights: ['Planned tests and created scenarios for manual functional and non-functional testing.', 'Reported defects and test status to technical and business teams.'] }
+        { role: 'Mid-level Test Analyst', period: 'Sep/2014 - Sep/2016', mode: 'On-site', highlights: ['Automated tests with Java, Selenium WebDriver, and JUnit.', 'Planned scenarios and created BDD/Gherkin scripts, connecting requirements to functional and non-functional tests.', 'Supported user acceptance testing and monitored production changes through the change management process (GMUD).'], tools: ['Sikuli', 'MySQL'] },
+        { role: 'Junior Test Analyst', period: 'Jan/2013 - Sep/2014', mode: 'On-site', highlights: ['Planned and executed functional and non-functional test scenarios.', 'Reported defects and test status to technical and business teams.'] }
       ], tools: ['Selenium', 'Salesforce', 'Mantis', 'TestLink', 'SQL Developer', 'SoapUI'], highlights: [
-        'Automated tests using Java, Selenium WebDriver, and JUnit.',
-        'Executed manual functional and non-functional tests.',
-        'Created test scripts using BDD/Gherkin and planned test scenarios.',
-        'Supported user acceptance testing and monitored production changes through the change management process (GMUD).'
+        'Expanded automated regression testing with Java, Selenium WebDriver, and JUnit while progressing from junior to senior analyst.'
       ] },
-      { company: 'NET / Claro', role: 'Junior Test Analyst', year: 'Jul/2009 - Dec/2012', highlights: ['Covered critical flows with functional, integration, and non-functional testing.', 'Identified risks in mobile applications and telecommunications migrations before release.', 'Improved test and defect traceability with Oracle SQL Developer, SoapUI, TestLink, and Bugzilla.'] }
+      { company: 'NET / Claro', role: 'Junior Test Analyst', year: 'Jul/2009 - Dec/2012', highlights: [
+        'Validated critical flows with functional, integration, and non-functional testing.',
+        'Identified risks in mobile applications and telecommunications migrations before release.',
+        'Maintained test and defect traceability with Oracle SQL Developer, SoapUI, TestLink, and Bugzilla.'
+      ] }
     ],
     certifications: [
       { name: 'QA Practitioner' },
-      { name: 'Test Automation with Selenium WebDriver' },
-      { name: 'API Test Automation with RestAssured' },
-      { name: 'BDD with Cucumber' },
       { name: 'Agile Management and Development for QA' },
       { name: 'Leading with Emotional Intelligence' },
-      { name: 'Agila QA Planning' },
+      { name: 'Agile QA Planning' },
       { name: 'Functional Testing with Selenium WebDriver: From the Basics to Selenium Grid' },
       { name: 'Mastering Postman in 10 Steps' },
       { name: 'Testing REST APIs with REST Assured' },
@@ -365,7 +368,8 @@ const content = {
       { name: 'English', proficiency: 'Able to read technical documentation; continuously developing professional communication skills' }
     ],
     education: [
-      { title: 'Systems Analysis and Development', place: 'UNINOVE', period: 'Jul/2023 - Dec/2026', status: 'In progress' },
+      { title: 'Postgraduate Program in AI Engineering', place: 'Coders University', period: 'Dec/2026 - Dec/2027', status: 'In progress' },
+      { title: 'Systems Analysis and Development', place: 'UNINOVE', period: 'Jul/2023 - Dec/2026', status: 'Completed' },
       { title: 'Computer Systems and Networks', place: 'UNINOVE', period: 'Jul/2007 - Dec/2009', status: 'Completed' }
     ]
   }
@@ -379,22 +383,144 @@ function TagList({ items, className }) {
   return <ul className={className}>{items.map(item => <li key={item}>{item}</li>)}</ul>
 }
 
+// Card fictício para testar o carrossel: só existe no servidor de desenvolvimento, nunca no build.
+const testCases = import.meta.env.DEV ? {
+  PT: [{
+    title: '[TESTE] Card fictício para validar o carrossel',
+    context: 'Texto de exemplo para conferir o comportamento do carrossel com quatro cards.',
+    approach: 'Conteúdo fictício, sem relação com projetos ou empresas reais.',
+    result: 'Visível apenas no ambiente de desenvolvimento.',
+    stack: ['Teste', 'Exemplo']
+  }],
+  EN: [{
+    title: '[TEST] Placeholder card to validate the carousel',
+    context: 'Sample text to check how the carousel behaves with four cards.',
+    approach: 'Placeholder content, unrelated to any real project or company.',
+    result: 'Visible only in the development environment.',
+    stack: ['Test', 'Sample']
+  }]
+} : { PT: [], EN: [] }
+
+// Adaptado de "Tailwind Portfolio Gallery Slider with Hover Caption Reveal" (CodeFronts, licença MIT).
+function CaseRail({ cases, defaultLabels, language }) {
+  const railRef = useRef(null)
+  const targetRef = useRef(null)
+  const [stops, setStops] = useState([0])
+  const [active, setActive] = useState(0)
+  const [opened, setOpened] = useState(null)
+  const text = language === 'PT'
+    ? { region: 'Estudos de caso, rolagem horizontal', previous: 'Estudo de caso anterior', next: 'Próximo estudo de caso', choose: 'Escolher estudo de caso', reveal: 'Estratégia e tecnologias' }
+    : { region: 'Case studies, horizontal scroll', previous: 'Previous case study', next: 'Next case study', choose: 'Choose a case study', reveal: 'Strategy and technologies' }
+
+  // Paradas de rolagem realmente alcançáveis: em telas largas, vários cards cabem juntos.
+  useEffect(() => {
+    const rail = railRef.current
+    const observer = new ResizeObserver(() => {
+      const max = rail.scrollWidth - rail.clientWidth
+      const start = rail.children[0].offsetLeft
+      const positions = [...rail.children].map(card => Math.min(card.offsetLeft - start, max))
+      const reachable = positions.filter((position, index) => index === 0 || position - positions[index - 1] > 8)
+      setStops(reachable)
+      setActive(current => Math.min(current, reachable.length - 1))
+    })
+    observer.observe(rail)
+    return () => observer.disconnect()
+  }, [cases.length])
+
+  // Atualiza o ponto ativo quando a rolagem termina; durante a animação dos botões, vale o destino escolhido.
+  useEffect(() => {
+    const rail = railRef.current
+    let timer
+    const handleScroll = () => {
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        if (targetRef.current !== null && Math.abs(targetRef.current - rail.scrollLeft) > 2) return
+        targetRef.current = null
+        const distances = stops.map(stop => Math.abs(stop - rail.scrollLeft))
+        setActive(distances.indexOf(Math.min(...distances)))
+      }, 120)
+    }
+    const releaseTarget = () => { targetRef.current = null }
+    const userEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    rail.addEventListener('scroll', handleScroll, { passive: true })
+    userEvents.forEach(name => rail.addEventListener(name, releaseTarget, { passive: true }))
+    return () => {
+      clearTimeout(timer)
+      userEvents.forEach(name => rail.removeEventListener(name, releaseTarget))
+      rail.removeEventListener('scroll', handleScroll)
+    }
+  }, [stops])
+
+  const goTo = index => {
+    const target = (index + stops.length) % stops.length
+    targetRef.current = stops[target]
+    setActive(target)
+    railRef.current.scrollTo({ left: stops[target], behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
+
+  return (
+    <div className="case-gallery">
+      <ul className="case-rail" ref={railRef} tabIndex={0} role="group" aria-label={text.region}>
+        {cases.map((item, index) => {
+          const labels = item.labels || defaultLabels
+          const open = opened === index
+          return (
+            <li key={index}>
+              <article className="case-card" data-open={open}>
+                <div className="case-head">
+                  <div className="case-number" aria-hidden="true">0{index + 1}</div>
+                  <h3>{item.title}</h3>
+                </div>
+                <div className="case-body">
+                  <dl className="case-front">
+                    <div><dt>{labels[0]}</dt><dd>{item.context}</dd></div>
+                    <div><dt>{labels[2]}</dt><dd>{item.result}</dd></div>
+                  </dl>
+                  <div className="case-reveal" id={`case-reveal-${index}`}>
+                    <dl><div><dt>{labels[1]}</dt><dd>{item.approach}{item.approachDetails && <p className="case-approach-details">{item.approachDetails}</p>}</dd></div></dl>
+                    <TagList className="case-stack" items={item.stack} />
+                  </div>
+                </div>
+                <button type="button" className="case-toggle" aria-expanded={open} aria-controls={`case-reveal-${index}`} onClick={() => setOpened(open ? null : index)}>
+                  {text.reveal} <ChevronUp size={18} aria-hidden="true" />
+                </button>
+              </article>
+            </li>
+          )
+        })}
+      </ul>
+      {stops.length > 1 && (
+        <div className="case-controls">
+          <button type="button" className="button button--secondary" onClick={() => goTo(active - 1)} aria-label={text.previous}><ChevronLeft size={20} aria-hidden="true" /></button>
+          <div className="case-dots" role="radiogroup" aria-label={text.choose}>
+            {stops.map((stop, index) => (
+              <input key={stop} type="radio" name="case-rail" checked={index === active} onChange={() => goTo(index)} aria-label={cases[index].title} />
+            ))}
+          </div>
+          <button type="button" className="button button--secondary" onClick={() => goTo(active + 1)} aria-label={text.next}><ChevronRight size={20} aria-hidden="true" /></button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('portfolio-theme')
     return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
   })
-  const [language, setLanguage] = useState(() => {
-    const saved = localStorage.getItem('portfolio-language')
-    if (saved === 'PT' || saved === 'EN') return saved
-    return (navigator.languages?.[0] || navigator.language).toLowerCase().startsWith('pt') ? 'PT' : 'EN'
-  })
+  // English is the default; only an explicit choice is stored (the old 'portfolio-language' key held auto-detected values).
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language-choice') === 'PT' ? 'PT' : 'EN')
+  const chooseLanguage = code => {
+    localStorage.setItem('portfolio-language-choice', code)
+    setLanguage(code)
+  }
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 980px)').matches)
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 1199px)').matches)
   const [activeSection, setActiveSection] = useState('home')
   const [profileImageError, setProfileImageError] = useState(false)
   const menuButtonRef = useRef(null)
-  const sidebarRef = useRef(null)
+  const navbarRef = useRef(null)
   const closeMenu = () => {
     setMobileMenuOpen(false)
     requestAnimationFrame(() => menuButtonRef.current?.focus())
@@ -416,7 +542,7 @@ function App() {
 
   useEffect(() => {
     const media = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const cards = [...document.querySelectorAll('.card, .case-card, .skill-category, .experience, .education-card, .stat-card, .profileCard, .sidebar nav, .logo')]
+    const cards = [...document.querySelectorAll('.card:not(:has(.case-rail)), .case-card, .skill-category, .experience, .education-card, .stat-card, .profileCard')]
     const bindings = cards.map(card => {
       let frame = 0
       let bounds
@@ -468,7 +594,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 980px)')
+    const media = window.matchMedia('(max-width: 1199px)')
     const update = () => {
       setIsMobile(media.matches)
       if (!media.matches) setMobileMenuOpen(false)
@@ -512,7 +638,6 @@ function App() {
     updateMeta('meta[name="twitter:title"]', { content: seo.ogTitle })
     updateMeta('meta[name="twitter:description"]', { content: seo.ogDescription })
     updateMeta('meta[name="twitter:image"]', { content: socialImage })
-    localStorage.setItem('portfolio-language', language)
   }, [language])
 
   useEffect(() => {
@@ -524,8 +649,8 @@ function App() {
     if (!mobileMenuOpen || !isMobile) return undefined
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const focusable = sidebarRef.current?.querySelectorAll('a, button')
-    focusable?.[0]?.focus()
+    const focusable = navbarRef.current?.querySelectorAll('a, button')
+    navbarRef.current?.querySelector('nav a')?.focus()
     const handleKeyDown = event => {
       if (event.key === 'Escape') {
         setMobileMenuOpen(false)
@@ -553,7 +678,12 @@ function App() {
   const navItems = [
     { label: language === 'PT' ? 'Apresentação' : 'Overview', target: 'home', icon: House },
     { label: t.nav[2], target: 'cases', icon: ShieldCheck },
-    { label: language === 'PT' ? 'Trajetória' : 'Background', target: 'experiencia', icon: Briefcase },
+    { label: t.nav[4], target: 'experiencia', icon: Briefcase },
+    { label: t.nav[3], target: 'tecnologias', icon: Code },
+    { label: language === 'PT' ? 'Projetos' : 'Projects', target: 'projetos', icon: Code2 },
+    { label: t.nav[6], target: 'formacao', icon: GraduationCap },
+    { label: t.nav[5], target: 'certificacoes', icon: BookOpen },
+    { label: t.languagesTitle, target: 'idiomas', icon: Languages },
     { label: t.nav[7], target: 'contato', icon: Mail }
   ]
 
@@ -568,23 +698,32 @@ function App() {
           onClick={closeMenu}
         />
       )}
-      <aside id="main-navigation" inert={isMobile && !mobileMenuOpen} ref={sidebarRef} className={`sidebar${mobileMenuOpen ? ' open' : ''}`} aria-label={language === 'PT' ? 'Navegação principal' : 'Main navigation'}>
-        <button type="button" className="menu-close" onClick={closeMenu} aria-label={language === 'PT' ? 'Fechar menu' : 'Close menu'}><X size={20} /></button>
-        <div className="logo">
-          <img src={imagePath('mel-logo.png')} alt="MEL" />
-        </div>
-        <nav aria-label={language === 'PT' ? 'Seções do portfólio' : 'Portfolio sections'}>
+      <header className="navbar" ref={navbarRef}>
+        <a className="logo" href="#home" onClick={event => navigateTo(event, 'home')} aria-label={language === 'PT' ? 'MEL, ir para o início' : 'MEL, go to top'}>
+          <img src={imagePath('mel-logo.png')} alt="" />
+        </a>
+        <nav id="main-navigation" inert={isMobile && !mobileMenuOpen} className={mobileMenuOpen ? 'open' : undefined} aria-label={language === 'PT' ? 'Seções do portfólio' : 'Portfolio sections'}>
           {navItems.map(item => (
-            <React.Fragment key={item.target}><a aria-current={activeSection === item.target ? 'location' : undefined} key={item.target} href={`#${item.target}`} onClick={event => navigateTo(event, item.target)}><item.icon size={18} aria-hidden="true" /><span>{item.label}</span></a>
-            {item.target === 'experiencia' && <div className="nav-subsections">
-              {[{ target: 'tecnologias', label: t.nav[3], icon: Code }, { target: 'projetos', label: t.projectsNav, icon: Code2 }, { target: 'formacao', label: t.nav[6], icon: GraduationCap }, { target: 'certificacoes', label: t.nav[5], icon: BookOpen }, { target: 'idiomas', label: t.languagesTitle, icon: Languages }].map(sub => <a key={sub.target} href={`#${sub.target}`} aria-current={activeSection === sub.target ? 'location' : undefined} onClick={event => navigateTo(event, sub.target)}><sub.icon size={18} aria-hidden="true" /><span>{sub.label}</span></a>)}
-            </div>}</React.Fragment>
+            <a key={item.target} href={`#${item.target}`} aria-current={activeSection === item.target ? 'location' : undefined} onClick={event => navigateTo(event, item.target)}><item.icon size={18} aria-hidden="true" /><span>{item.label}</span></a>
           ))}
         </nav>
-      </aside>
-
-      <section inert={isMobile && mobileMenuOpen} className="content">
-        <header className="topbar">
+        <div className="navbar-actions">
+          <div className="language-toggle" role="group" aria-label={t.languageAria}>
+            {['PT', 'EN'].map(code => (
+              <button
+                key={code}
+                type="button"
+                className={language === code ? 'active' : ''}
+                aria-pressed={language === code}
+                onClick={() => chooseLanguage(code)}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+          <button type="button" title={language === 'PT' ? 'Tema escuro' : 'Dark theme'} className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-pressed={darkMode} aria-label={language === 'PT' ? 'Tema escuro' : 'Dark theme'}>
+            {darkMode ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
           <button
             ref={menuButtonRef}
             type="button"
@@ -596,31 +735,14 @@ function App() {
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <div className="topbar-right">
-            <div className="language-toggle" role="group" aria-label={t.languageAria}>
-              {['PT', 'EN'].map(code => (
-                <button
-                  key={code}
-                  type="button"
-                  className={language === code ? 'active' : ''}
-                  aria-pressed={language === code}
-                  onClick={() => setLanguage(code)}
-                >
-                  {code}
-                </button>
-              ))}
-            </div>
-            <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-pressed={darkMode} aria-label={language === 'PT' ? 'Tema escuro' : 'Dark theme'}>
-              {darkMode ? <Moon size={18} /> : <Sun size={18} />}
-              <span>{language === 'PT' ? 'Tema escuro' : 'Dark theme'}</span>
-            </button>
-          </div>
-        </header>
+        </div>
+      </header>
 
+      <section inert={isMobile && mobileMenuOpen} className="content">
         <main className="main-content" id="main-content" tabIndex="-1">
         <section className="hero" id="home" aria-labelledby="home-title">
           <div className="hero-copy min-w-0">
-            <p className="eyebrow">{profile.title}</p>
+            <p className="eyebrow">{profile.title[language]}</p>
             <div className="hero-bubble">
               <h1 id="home-title" tabIndex="-1">{profile.name}</h1>
             </div>
@@ -697,20 +819,7 @@ function App() {
               <h2 id="cases-title" tabIndex="-1">{t.casesTitle}</h2>
               <p>{t.casesSubtitle}</p>
             </div>
-            <div className="cases-grid">
-              {t.cases.map((item, index) => (
-                <article className="case-card" key={item.title}>
-                  <div className="case-number" aria-hidden="true">0{index + 1}</div>
-                  <h3>{item.title}</h3>
-                  <dl>
-                    <div><dt>{(item.labels || t.caseLabels)[0]}</dt><dd>{item.context}</dd></div>
-                    <div><dt>{(item.labels || t.caseLabels)[1]}</dt><dd>{item.approach}{item.approachDetails && <p className="case-approach-details">{item.approachDetails}</p>}</dd></div>
-                    <div><dt>{(item.labels || t.caseLabels)[2]}</dt><dd>{item.result}</dd></div>
-                  </dl>
-                  <TagList className="case-stack" items={item.stack} />
-                </article>
-              ))}
-            </div>
+            <CaseRail cases={[...t.cases, ...testCases[language]]} defaultLabels={t.caseLabels} language={language} />
           </div>
         </section>
 
@@ -804,34 +913,34 @@ function App() {
               <article className="card project-card featured-project">
                 <div className="project-heading">
                   <span className="project-icon" aria-hidden="true"><Code2 size={24} /></span>
+                  <h3>{t.featuredProjectTitle}</h3>
                 </div>
-                <h3>{t.featuredProjectTitle}</h3>
                 <p>{t.featuredProjectDescription}</p>
                 <TagList className="case-stack" items={['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Chart.js']} />
-                <ActionLink variant="secondary" className="project-action" href="https://github.com/marceloespnd/quality-vision" target="_blank" rel="noreferrer">
-                  <FaGithub size={18} aria-hidden="true" /> {language === 'PT' ? 'Ver Quality Vision no GitHub' : 'View Quality Vision on GitHub'}
+                <ActionLink variant="secondary" className="project-action" aria-label={`${t.featuredProjectAction}: ${t.featuredProjectTitle}`} href="https://github.com/marceloespnd/quality-vision" target="_blank" rel="noreferrer">
+                  <FaGithub size={18} aria-hidden="true" /> {t.featuredProjectAction}
                 </ActionLink>
               </article>
               <article className="card project-card">
                 <div className="project-heading">
                   <span className="project-icon" aria-hidden="true"><Briefcase size={24} /></span>
+                  <h3>{t.dashboardTitle}</h3>
                 </div>
-                <h3>{t.dashboardTitle}</h3>
                 <p>{t.dashboardDescription}</p>
                 <TagList className="case-stack" items={['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Firebase']} />
-                <ActionLink variant="secondary" className="project-action" href="https://github.com/marceloespnd/veltrix-workspace" target="_blank" rel="noreferrer">
-                  <FaGithub size={18} aria-hidden="true" /> {language === 'PT' ? 'Ver Veltrix Dashboard no GitHub' : 'View Veltrix Dashboard on GitHub'}
+                <ActionLink variant="secondary" className="project-action" aria-label={`${t.dashboardAction}: ${t.dashboardTitle}`} href="https://github.com/marceloespnd/veltrix-workspace" target="_blank" rel="noreferrer">
+                  <FaGithub size={18} aria-hidden="true" /> {t.dashboardAction}
                 </ActionLink>
               </article>
               <article className="card project-card">
                 <div className="project-heading">
                   <span className="project-icon" aria-hidden="true"><Wallet size={24} /></span>
+                  <h3>{t.oikonomiaTitle}</h3>
                 </div>
-                <h3>{t.oikonomiaTitle}</h3>
                 <p>{t.oikonomiaDescription}</p>
                 <TagList className="case-stack" items={['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Firebase']} />
-                <ActionLink variant="secondary" className="project-action" href="https://github.com/marceloespnd/oikonomia" target="_blank" rel="noreferrer">
-                  <FaGithub size={18} aria-hidden="true" /> {language === 'PT' ? 'Ver Oikonomia no GitHub' : 'View Oikonomia on GitHub'}
+                <ActionLink variant="secondary" className="project-action" aria-label={`${t.oikonomiaAction}: ${t.oikonomiaTitle}`} href="https://github.com/marceloespnd/oikonomia" target="_blank" rel="noreferrer">
+                  <FaGithub size={18} aria-hidden="true" /> {t.oikonomiaAction}
                 </ActionLink>
               </article>
             </div>
