@@ -149,7 +149,7 @@ const content = {
     contactTitle: 'Contato',
     contactText: 'Se você precisa aumentar a confiança nas entregas, melhorar a automação ou estruturar qualidade para sistemas críticos, podemos conversar.',
     skipLink: 'Pular para o conteúdo',
-    copyright: `© Veltrix ${currentYear}. Portfólio profissional de Marcelo Esperândio Lucio.`,
+    copyright: `© ${currentYear} Veltrix Tecnologia. Portfólio profissional de Marcelo Esperândio Lúcio.`,
     skillsCategories: [
       { category: 'Linguagens e automação', icon: Code2, items: ['Java', 'Python', 'JavaScript', 'Selenium', 'Playwright', 'Cypress', 'RestAssured', 'Appium'] },
       { category: 'Qualidade e APIs', icon: ShieldCheck, items: ['Testes de contrato', 'BDD', 'Cucumber', 'APIs REST', 'Testes exploratórios'] },
@@ -295,7 +295,7 @@ const content = {
     contactTitle: 'Contact',
     contactText: 'If you need stronger release confidence, better automation, or a clearer quality strategy for critical systems, let’s talk.',
     skipLink: 'Skip to content',
-    copyright: `© Veltrix ${currentYear}. Marcelo Esperândio Lucio’s professional portfolio.`,
+    copyright: `© ${currentYear} Veltrix Tecnologia. Marcelo Esperândio Lúcio’s professional portfolio.`,
     skillsCategories: [
       { category: 'Languages & Automation', icon: Code2, items: ['Java', 'Python', 'JavaScript', 'Selenium', 'Playwright', 'Cypress', 'RestAssured', 'Appium'] },
       { category: 'Quality & APIs', icon: ShieldCheck, items: ['Contract Testing', 'BDD', 'Cucumber', 'REST APIs', 'Exploratory Testing'] },
@@ -382,24 +382,6 @@ function ActionLink({ variant = 'secondary', className = '', children, ...props 
 function TagList({ items, className }) {
   return <ul className={className}>{items.map(item => <li key={item}>{item}</li>)}</ul>
 }
-
-// Card fictício para testar o carrossel: só existe no servidor de desenvolvimento, nunca no build.
-const testCases = import.meta.env.DEV ? {
-  PT: [{
-    title: '[TESTE] Card fictício para validar o carrossel',
-    context: 'Texto de exemplo para conferir o comportamento do carrossel com quatro cards.',
-    approach: 'Conteúdo fictício, sem relação com projetos ou empresas reais.',
-    result: 'Visível apenas no ambiente de desenvolvimento.',
-    stack: ['Teste', 'Exemplo']
-  }],
-  EN: [{
-    title: '[TEST] Placeholder card to validate the carousel',
-    context: 'Sample text to check how the carousel behaves with four cards.',
-    approach: 'Placeholder content, unrelated to any real project or company.',
-    result: 'Visible only in the development environment.',
-    stack: ['Test', 'Sample']
-  }]
-} : { PT: [], EN: [] }
 
 // Adaptado de "Tailwind Portfolio Gallery Slider with Hover Caption Reveal" (CodeFronts, licença MIT).
 function CaseRail({ cases, defaultLabels, language }) {
@@ -819,7 +801,7 @@ function App() {
               <h2 id="cases-title" tabIndex="-1">{t.casesTitle}</h2>
               <p>{t.casesSubtitle}</p>
             </div>
-            <CaseRail cases={[...t.cases, ...testCases[language]]} defaultLabels={t.caseLabels} language={language} />
+            <CaseRail cases={t.cases} defaultLabels={t.caseLabels} language={language} />
           </div>
         </section>
 
