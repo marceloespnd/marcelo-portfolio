@@ -491,8 +491,8 @@ function App() {
     const saved = localStorage.getItem('portfolio-theme')
     return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
   })
-  // English is the default; only an explicit choice is stored (the old 'portfolio-language' key held auto-detected values).
-  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language-choice') === 'PT' ? 'PT' : 'EN')
+  // Portuguese is the default; only an explicit choice is stored (the old 'portfolio-language' key held auto-detected values).
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language-choice') === 'EN' ? 'EN' : 'PT')
   const chooseLanguage = code => {
     localStorage.setItem('portfolio-language-choice', code)
     setLanguage(code)
@@ -681,8 +681,8 @@ function App() {
         />
       )}
       <header className="navbar" ref={navbarRef}>
-        <a className="logo" href="#home" onClick={event => navigateTo(event, 'home')} aria-label={language === 'PT' ? 'MEL, ir para o início' : 'MEL, go to top'}>
-          <img src={imagePath('mel-logo.png')} alt="" />
+        <a className="logo" href="#home" onClick={event => navigateTo(event, 'home')} aria-label={language === 'PT' ? 'Marcelo Esperândio, ir para o início' : 'Marcelo Esperândio, go to top'}>
+          <img src={imagePath('logo-marcelo.svg')} alt="" />
         </a>
         <nav id="main-navigation" inert={isMobile && !mobileMenuOpen} className={mobileMenuOpen ? 'open' : undefined} aria-label={language === 'PT' ? 'Seções do portfólio' : 'Portfolio sections'}>
           {navItems.map(item => (

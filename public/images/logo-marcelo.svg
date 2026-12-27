@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="210 46 380 352" role="img" aria-label="Marcelo Esperândio Lúcio">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#f4dfac"/><stop offset=".48" stop-color="#c49a50"/><stop offset="1" stop-color="#886027"/></linearGradient>
+</defs>
+<g fill="url(#metal)">
+<path d="M400 54 C370 125 333 171 285 227 C248 271 225 316 218 373 C246 336 272 315 305 297 C331 281 351 263 367 243 C327 260 290 281 264 308 C290 257 334 223 369 177 C386 155 396 132 400 115 C404 132 414 155 431 177 C466 223 510 257 536 308 C510 281 473 260 433 243 C449 263 469 281 495 297 C528 315 554 336 582 373 C575 316 552 271 515 227 C467 171 430 125 400 54 Z"/>
+<path d="M317 321 L346 289 L400 348 L454 289 L483 321 L483 386 L460 362 L460 325 L400 390 L340 325 L340 362 L317 386 Z"/>
+</g>
+</svg>
