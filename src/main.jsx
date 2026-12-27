@@ -491,8 +491,8 @@ function App() {
     const saved = localStorage.getItem('portfolio-theme')
     return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
   })
-  // English is the default; only an explicit choice is stored (the old 'portfolio-language' key held auto-detected values).
-  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language-choice') === 'PT' ? 'PT' : 'EN')
+  // Portuguese is the default; only an explicit choice is stored (the old 'portfolio-language' key held auto-detected values).
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language-choice') === 'EN' ? 'EN' : 'PT')
   const chooseLanguage = code => {
     localStorage.setItem('portfolio-language-choice', code)
     setLanguage(code)
