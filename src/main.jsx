@@ -165,7 +165,7 @@ const content = {
           'Análise de logs e falhas',
           'Apoio à automação e revisão de código',
           'Testes e avaliação de aplicações com IA',
-          'Criação de agentes de IA com foco em testes'
+          'Criação de agentes de IA com foco em testes', 'Desenvolvimento com o conceito AI First'
         ]
       }
     ],
@@ -306,7 +306,7 @@ const content = {
         icon: Bot,
         featured: true,
         tools: ['ChatGPT', 'Claude', 'Gemini', 'Codex', 'GitHub Copilot'],
-        items: ['Test scenario generation and review', 'Log and failure analysis', 'Automation and code review support', 'AI application testing and evaluation', 'AI agent creation focused on testing']
+        items: ['Test scenario generation and review', 'Log and failure analysis', 'Automation and code review support', 'AI application testing and evaluation', 'AI agent creation focused on testing', 'Development using an AI-first approach']
       }
     ],
     experiences: [
@@ -524,54 +524,57 @@ function App() {
 
   useEffect(() => {
     const media = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const cards = [...document.querySelectorAll('.card:not(:has(.case-rail)), .case-card, .skill-category, .experience, .education-card, .stat-card, .profileCard')]
-    const bindings = cards.map(card => {
-      let frame = 0
-      let bounds
-      const reset = () => {
-        cancelAnimationFrame(frame)
-        bounds = undefined
-        card.classList.remove('is-tilting')
-        for (const property of ['--tilt-x', '--tilt-y', '--glare-x', '--glare-y']) card.style.removeProperty(property)
-      }
-      const enter = () => { bounds = card.getBoundingClientRect() }
-      const move = event => {
-        if (!media.matches || event.pointerType !== 'mouse') return
-        bounds ||= card.getBoundingClientRect()
+    const selector = '.card, .case-card, .skill-category, .experience, .education-card, .stat-card, .profileCard'
+    // Delegated on the document, so cards recreated by React (e.g. on a language change) keep the effect.
+    const active = new Map()
+    let frame = 0
+    const reset = card => {
+      active.delete(card)
+      card.classList.remove('is-tilting')
+      for (const property of ['--tilt-x', '--tilt-y', '--tilt-depth', '--glare-x', '--glare-y']) card.style.removeProperty(property)
+    }
+    const resetAll = () => {
+      cancelAnimationFrame(frame)
+      active.forEach((_, card) => reset(card))
+    }
+    const move = event => {
+      if (!media.matches || event.pointerType !== 'mouse') return
+      const hovered = new Set()
+      // The carousel controls stay flat, so the arrows are easy to click.
+      const start = event.target.closest?.('.case-controls') ? null : event.target.closest?.(selector)
+      for (let card = start; card; card = card.parentElement?.closest(selector)) hovered.add(card)
+      active.forEach((_, card) => { if (!hovered.has(card)) reset(card) })
+      hovered.forEach(card => {
+        if (active.has(card)) return
+        active.set(card, card.getBoundingClientRect())
+        card.classList.add('tilt-card')
+      })
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => active.forEach((bounds, card) => {
         const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width))
         const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
-        cancelAnimationFrame(frame)
-        frame = requestAnimationFrame(() => {
-          card.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
-          card.style.setProperty('--tilt-y', `${(x - 0.5) * 8}deg`)
-          card.style.setProperty('--glare-x', `${x * 100}%`)
-          card.style.setProperty('--glare-y', `${y * 100}%`)
-          card.classList.add('is-tilting')
-        })
-      }
-      card.classList.add('tilt-card')
-      card.addEventListener('pointerenter', enter)
-      card.addEventListener('pointermove', move)
-      card.addEventListener('pointerleave', reset)
-      card.addEventListener('pointercancel', reset)
-      return { card, enter, move, reset }
-    })
-    const resetAll = () => bindings.forEach(binding => binding.reset())
+        card.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
+        card.style.setProperty('--tilt-y', `${(x - 0.5) * 8}deg`)
+        // Depth follows the card size, so small and large cards appear to tilt equally.
+        card.style.setProperty('--tilt-depth', `${Math.round(Math.max(bounds.width, bounds.height) * 1.2)}px`)
+        card.style.setProperty('--glare-x', `${x * 100}%`)
+        card.style.setProperty('--glare-y', `${y * 100}%`)
+        card.classList.add('is-tilting')
+      }))
+    }
+    const root = document.documentElement
+    document.addEventListener('pointermove', move, { passive: true })
+    root.addEventListener('pointerleave', resetAll)
     media.addEventListener('change', resetAll)
-    window.addEventListener('scroll', resetAll, { passive: true })
+    window.addEventListener('scroll', resetAll, { passive: true, capture: true })
     window.addEventListener('resize', resetAll)
     return () => {
+      resetAll()
+      document.removeEventListener('pointermove', move)
+      root.removeEventListener('pointerleave', resetAll)
       media.removeEventListener('change', resetAll)
-      window.removeEventListener('scroll', resetAll)
+      window.removeEventListener('scroll', resetAll, { capture: true })
       window.removeEventListener('resize', resetAll)
-      bindings.forEach(({ card, enter, move, reset }) => {
-        reset()
-        card.classList.remove('tilt-card')
-        card.removeEventListener('pointerenter', enter)
-        card.removeEventListener('pointermove', move)
-        card.removeEventListener('pointerleave', reset)
-        card.removeEventListener('pointercancel', reset)
-      })
     }
   }, [])
 
