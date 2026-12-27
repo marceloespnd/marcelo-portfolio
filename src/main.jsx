@@ -165,7 +165,7 @@ const content = {
           'Análise de logs e falhas',
           'Apoio à automação e revisão de código',
           'Testes e avaliação de aplicações com IA',
-          'Criação de agentes de IA com foco em testes'
+          'Criação de agentes de IA com foco em testes', 'Desenvolvimento com o conceito AI First'
         ]
       }
     ],
@@ -306,7 +306,7 @@ const content = {
         icon: Bot,
         featured: true,
         tools: ['ChatGPT', 'Claude', 'Gemini', 'Codex', 'GitHub Copilot'],
-        items: ['Test scenario generation and review', 'Log and failure analysis', 'Automation and code review support', 'AI application testing and evaluation', 'AI agent creation focused on testing']
+        items: ['Test scenario generation and review', 'Log and failure analysis', 'Automation and code review support', 'AI application testing and evaluation', 'AI agent creation focused on testing', 'Development using an AI-first approach']
       }
     ],
     experiences: [
