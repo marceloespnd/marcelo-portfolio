@@ -14,26 +14,26 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: #061426; }
 .portfolio {
   --bg: #101b30; --panel: #1d2b47; --surface: #2b3c5c;
-  --text: #f7f8ff; --muted: #d0d6e9; --accent: #5eead4;
-  --line: #8b98bc; --success: #a6e5c6;
+  --text: #f7f8ff; --muted: #d0d6e9; --accent: #dfbf7f;
+  --line: #8b98bc;
   --glass-edge: rgba(187,209,255,.28); --glass-highlight: rgba(255,255,255,.22); --glass-shade: rgba(3,9,28,.24);
   --glass-fill: rgba(29,43,71,.76); --glass-chrome: rgba(19,31,54,.88); --glass-tint: rgba(192,217,255,.09);
   --glass-shadow: 0 14px 36px rgba(3,9,28,.2), inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 rgba(255,255,255,.04);
   --glow-blue: rgba(53,119,178,.27); --glow-violet: rgba(108,83,175,.22); --glow-cyan: rgba(48,138,155,.16);
-  --action-bg: #5eead4; --action-text: #0b1f2a;
+  --action-bg: #dfbf7f; --action-text: #1f1a10;
   min-height: 100vh; background-color: var(--bg); color: var(--text);
   background-image: radial-gradient(ellipse at 15% 8%, var(--glow-blue), transparent 55%), radial-gradient(ellipse at 93% 28%, var(--glow-violet), transparent 50%), radial-gradient(ellipse at 65% 95%, var(--glow-cyan), transparent 55%);
   background-attachment: fixed;
 }
 .portfolio.theme-light {
   --bg: #edf3fa; --panel: #f5f9ff; --surface: #e2ebf7;
-  --text: #252d4a; --muted: #4e5978; --accent: #0f766e;
-  --line: #7280a2; --success: #267153;
+  --text: #252d4a; --muted: #4e5978; --accent: #886027;
+  --line: #7280a2;
   --glass-edge: rgba(255,255,255,.78); --glass-highlight: rgba(255,255,255,.95); --glass-shade: rgba(79,105,155,.12);
   --glass-fill: rgba(249,252,255,.65); --glass-chrome: rgba(245,249,255,.87); --glass-tint: rgba(255,255,255,.38);
   --glass-shadow: 0 14px 36px rgba(63,91,139,.1), inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 rgba(137,165,209,.12);
   --glow-blue: rgba(117,172,236,.25); --glow-violet: rgba(176,150,234,.19); --glow-cyan: rgba(107,199,212,.19);
-  --action-bg: #0f766e; --action-text: #fff;
+  --action-bg: #886027; --action-text: #fff;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
@@ -53,7 +53,8 @@ svg { flex-shrink: 0; }
 .portfolio { padding-top: 68px; }
 .navbar { position: fixed; top: 16px; right: 0; left: 0; z-index: 20; display: flex; align-items: center; gap: 4px; width: min(100% - 24px, max(1136px, min(100%, 1440px) - 2 * var(--gutter))); margin: 0 auto; padding: 6px; border: 1px solid var(--glass-edge); border-radius: 999px; }
 .logo { display: flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: 0 8px 0 12px; border-radius: 999px; }
-.logo img { width: 72px; height: 36px; object-fit: contain; }
+.logo img { width: 44px; height: 40px; object-fit: contain; }
+.theme-light .logo img { filter: brightness(.62) saturate(1.35); }
 .navbar nav { display: flex; flex: 1; justify-content: center; gap: 2px; }
 .navbar nav a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color .18s, color .18s; }
 .navbar nav a svg { display: none; }
@@ -71,7 +72,7 @@ svg { flex-shrink: 0; }
 .eyebrow { color: var(--accent); font-size: 14px; font-weight: 700; }
 .heroText { font-size: 20px; max-width: 64ch; }
 .availability { display: flex; gap: var(--space-1); align-items: baseline; font-size: 14px; }
-.availability > span { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+.availability > span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-3); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: 44px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); font-size: 14px; line-height: 1.4; font-weight: 700; transition: background .15s; }
 .button--primary { background: var(--action-bg); color: var(--action-text); border-color: var(--action-bg); }
