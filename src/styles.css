@@ -179,7 +179,7 @@ svg { flex-shrink: 0; }
 /* Subtle cursor tilt inspired by the CodeFronts 3D hover cards. */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .tilt-card { position: relative; transition: transform 240ms ease, border-color 240ms ease; }
-  .tilt-card.is-tilting { transform: perspective(1600px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-4px); border-color: var(--accent); }
+  .tilt-card.is-tilting { transform: perspective(var(--tilt-depth,1600px)) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-4px); border-color: var(--accent); }
   .tilt-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--glare-x,50%) var(--glare-y,50%), var(--glass-highlight), transparent 65%); opacity: 0; transition: opacity 240ms ease; }
   .tilt-card.is-tilting::after { opacity: .6; }
 }
